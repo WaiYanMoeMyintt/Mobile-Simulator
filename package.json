@@ -1,0 +1,143 @@
+{
+  "name": "simulator-preview-app",
+  "displayName": "Miracle — Apple & Mobile Simulator",
+  "description": "Lightweight open-source iPhone, iPad & mobile web simulator by Miracle for VS Code and Antigravity. Features realistic Apple Dynamic Island frames, smooth rotation, browser tabs, iOS Quick Ball / Android Nav Bar, and a Live Browser engine so Google OAuth & SSO logins work inside the preview.",
+  "version": "1.0.0",
+  "publisher": "miracle",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/miracle/simulator-preview-app"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing",
+    "Visualization"
+  ],
+  "keywords": [
+    "iphone",
+    "ipad",
+    "ios",
+    "apple",
+    "mobile",
+    "simulator",
+    "preview",
+    "responsive",
+    "oauth",
+    "sso",
+    "android",
+    "localhost"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "simulatorPreview.open",
+        "title": "Simulator Preview: Open Mobile Simulator",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "simulatorPreview.openUrl",
+        "title": "Simulator Preview: Open URL in Simulator",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "simulatorPreview.openCurrentHtml",
+        "title": "Simulator Preview: Preview Current HTML File",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "simulatorPreview.open",
+          "group": "navigation",
+          "alt": "simulatorPreview.openUrl"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "simulatorPreview.openCurrentHtml",
+          "when": "resourceExtname == .html || resourceExtname == .htm",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Miracle — Apple & Mobile Simulator",
+      "properties": {
+        "simulatorPreview.defaultUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Default URL loaded when opening the simulator."
+        },
+        "simulatorPreview.defaultDevice": {
+          "type": "string",
+          "default": "iphone-16-pro",
+          "enum": [
+            "iphone-16-pro-max",
+            "iphone-16-pro",
+            "iphone-16",
+            "iphone-15-pro",
+            "iphone-14",
+            "iphone-se",
+            "ipad-pro-13",
+            "ipad-air-11",
+            "ipad-mini",
+            "pixel-9-pro",
+            "galaxy-s24-ultra",
+            "custom"
+          ],
+          "description": "Default Apple or Android device preset."
+        },
+        "simulatorPreview.defaultEngine": {
+          "type": "string",
+          "default": "cdp",
+          "enum": [
+            "cdp",
+            "iframe"
+          ],
+          "enumDescriptions": [
+            "Live Browser (Chrome/Edge CDP) - Supports Google OAuth, SSO popups, multi-tab sessions, and cookies",
+            "Lite Preview (iframe) - Lightweight embed preview for static HTML or simple localhost pages"
+          ],
+          "description": "Default preview rendering engine."
+        },
+        "simulatorPreview.browserPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to Chrome, Edge, or Brave executable for Browser Engine mode. Leave blank for auto-detection."
+        },
+        "simulatorPreview.screencastQuality": {
+          "type": "number",
+          "default": 85,
+          "minimum": 40,
+          "maximum": 100,
+          "description": "JPEG quality (40-100) for Browser Engine live stream."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "npm run compile && npm run build && npx --yes @vscode/vsce package"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.13",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}
